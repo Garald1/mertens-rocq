@@ -117,3 +117,24 @@ Proof.
 Qed.
 
 End Sieve.
+
+(* the same, for any duplicate-free list of the primes <= B, and with foldr products *)
+Theorem mu_sieve_list (B n : nat) (l : seq nat) : 0 < n -> n < B.+1 ^ 2 -> uniq l ->
+  (forall p, (p \in l) = prime p && (p <= B)) ->
+  mu n = if has (fun p => p ^ 2 %| n) [seq p <- l | p %| n] then 0%Z
+         else if foldr muln 1 [seq p <- l | p %| n] == n then sgn (size [seq p <- l | p %| n])
+         else (- sgn (size [seq p <- l | p %| n]))%Z.
+Proof.
+  move=> Hn HB Hu Hl.
+  have Hperm : perm_eq [seq p <- l | p %| n] [seq p <- primes_upto B | p %| n].
+  { apply: uniq_perm; first by rewrite filter_uniq.
+    - by rewrite filter_uniq // primes_upto_uniq.
+    - move=> p; by rewrite (mem_filter _ p l) (mem_filter _ p (primes_upto B)) Hl mem_primes_upto. }
+  rewrite (perm_size Hperm) (eq_has_r (perm_mem Hperm)).
+  have -> : foldr muln 1 [seq p <- l | p %| n] = \prod_(p <- primes_upto B | p %| n) p.
+  { rewrite -big_filter -(perm_big _ Hperm) /=.
+    elim: [seq p <- l | p %| n] => [|x s IH]; first by rewrite big_nil.
+    by rewrite big_cons /= IH. }
+  case: ifP => Hh; first exact: (sq_mu0 Hn Hh).
+  by rewrite (mu_sieve Hn HB (negbT Hh)) big_filter.
+Qed.
