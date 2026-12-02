@@ -1,0 +1,6 @@
+-Q theories Mertens
+-Q blocks1e11 Mertens.B11
+-Q blocks1e12 Mertens.B12
+-arg -w -arg -notation-overridden
+
+theories/Kernel.v

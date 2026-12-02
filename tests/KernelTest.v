@@ -1,5 +1,6 @@
 From Stdlib Require Import ZArith Uint63 PArray.
 From Mertens Require Import Kernel.
+Open Scope bool_scope.
 Open Scope uint63_scope.
 
 (* OFF + M(b) - M(a-1), computed by the kernel (0 on failure) *)

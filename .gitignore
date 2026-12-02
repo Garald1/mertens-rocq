@@ -1,0 +1,13 @@
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.lia.cache
+.nia.cache
+Makefile.coq
+Makefile.coq.conf
+.Makefile.coq.d
+cref/block_sums
+blocks/sums.raw
+logs/
