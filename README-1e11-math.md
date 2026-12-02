@@ -16,10 +16,10 @@ Where this document says an idea comes from "the handover", that means the hando
 does not mean code from the prototype. The sources cited for ideas are:
 
 - **[H]** G. Hurst, *Computations of the Mertens function and improved bounds on the Mertens conjecture*, Math. Comp. 87 (2018).
-  - §2: the sieve that keeps the signed product of the primes found.
-  - §2: the log-space variant with byte arrays.
-  - §5.1: pre-sieving small prime powers with a periodic pattern.
-  - §5.1: replacing integer division by multiplication.
+  - §2: the sieve that keeps the signed product of the primes found. Hurst attributes it to Deléglise–Rivat (Experiment. Math. 5, 1996).
+  - §2: the log-space variant with byte arrays, after Kuznetsov (arXiv:1108.0135). It adds log2 p | 1 (an odd number) per prime, so the low bit of the sum is the parity of the number of primes.
+  - §5.1: pre-sieving small prime powers with a periodic pattern. This is folklore; Hurst is cited for the specific period.
+  - §5.1: division by invariant integers via multiplication (Granlund–Montgomery). Avoiding division is folklore.
   - §7.1: bucketing primes by the next block they hit.
 - **[HO]** the handover (Harald Helfgott's design for this project).
 - **[F]** folklore: standard techniques with no particular source.
@@ -55,14 +55,19 @@ tests both bounds at each n.
 
 ### 3.3 Entries
 
-- [H §2, first algorithm; HO for the packing] **Each entry stores a product, not a sum of logarithms.**
+- [H §2, first algorithm, after Deléglise–Rivat; encoding: HO] **Each entry stores a product, not a sum of logarithms.**
   - The entry for n is 2P + s, where P is the product of the primes p ≤ B found to divide n and s is the parity of their number.
   - Dividing by p updates 2P + s to 2(pP) + (1 − s).
   - "Killed" entries (p² | n) are 0 or 1. The update maps {0, 1} into {0, 1}, so the order of the updates does not matter once an entry is killed.
   - At the end, for 1 ≤ n < (B+1)², an entry 2P + s ≥ 2 gives μ(n) = (−1)^s if P = n and −(−1)^s otherwise, because n/P is then a prime > B. An entry < 2 gives μ(n) = 0.
-  - This is Hurst's first ("naive") algorithm in §2, which stores −p·m[n]. The packing into a nonnegative integer with the parity in the low bit is from the handover.
-- [H §5.1, extended; HO] **Pre-sieving with a periodic pattern.**
-  - Hurst pre-sieves 2, 3, 4, 5, 7, 9, 11, with period 13860.
+  - **This is Hurst's first algorithm (§2) in a different encoding.** Hurst stores the signed integer m[n], multiplied by −p for each prime and set to 0 on p², so |m[n]| = P and sign(m[n]) = (−1)^(number of primes). The entry 2P + s holds the same information.
+  - Keeping the parity in the low bit is also not new: Hurst's log-space variant does it, through log2 p | 1.
+  - Hurst's signed version needs no "is it killed?" test either, since 0·(−p) = 0. Here, the update maps {0, 1} into {0, 1}.
+  - What the encoding buys is specific to Rocq. Primitive integers (`Uint63`) are unsigned, so every entry stays a nonnegative integer below 2^63 (P ≤ n ≤ 10^13). The proof then reasons in `Z` with no wraparound and no signed interpretation.
+  - Its cost: an update is a multiplication plus a few cheap operations (`land`, two subtractions, an addition), where the signed version is one multiplication. In two's complement, −p·e mod 2^63 is the same machine operation, so the signed version could be written with `Uint63` and read through `Sint63`.
+  - Which one is faster in the VM was not measured. The handover's claim is that the array write dominates.
+- [F; period 180180 from HO] **Pre-sieving with a periodic pattern.**
+  - This is folklore. For comparison, Hurst (§5.1) pre-sieves 2, 3, 4, 5, 7, 9, 11, with period 13860.
   - Here the pattern has period W = 180180 = 4·9·5·7·11·13. It records the primes 2, 3, 5, 7, 11, 13 in the packed form, and kills 4 | n and 9 | n.
   - Squares p² with p ≥ 5 are killed in the main sieve, not in the pattern.
   - The pattern is computed once per block (`pattern`) and copied into each segment with the primitive `copy`.
@@ -115,10 +120,10 @@ recomputed by the kernel.
 | Optimization | Source | Why not used |
 |---|---|---|
 | Sum of logarithms instead of products in the kernel | [H §2] | The handover advised against it: in the VM the cost is the array write, not the multiplication. It would also make the proof much harder: one would have to prove a Hurst-style Theorem 2.1 about rounding errors, including a finite case check. Products give an exact criterion (P = n). |
-| Division by multiplication with precomputed constants | [H §5.1] | Division is used only once per prime per segment (`first`), and `mod` is a primitive in the VM. Nothing to gain. |
+| Division by multiplication with precomputed constants (Granlund–Montgomery) | [F; used by H §5.1] | Division is used only once per prime per segment (`first`), and `mod` is a primitive in the VM. Nothing to gain. |
 | Bucketing primes by the next segment they hit | [H §7.1] | B ≤ 10^6 < L = 1,441,440, so every prime p ≤ B has a multiple in every segment. There is nothing to skip. |
 | 2-bit or byte storage of μ, small storage of M | [H §7.1] | Rocq's primitive arrays hold 63-bit integers; there are no byte arrays. μ is not stored at all: it is consumed as it is computed. |
-| Pre-sieving more prime powers (25, 49, 17, …) into the pattern | [H §5.1, extended] | The period would grow past the useful array size: W·17 = 3,063,060 per copy. Not tried. |
+| Pre-sieving more prime powers (25, 49, 17, …) into the pattern | [F] | The period would grow past the useful array size: W·17 = 3,063,060 per copy. Not tried. |
 | Skipping n with 4 \| n or 9 \| n during the scan | [F] | Not tried. Their entries are already 0, so the cost is one array read and one comparison each. |
 | Tuning K (segment length) | [HO] | K = 8 was not compared with other values (see §3.4). |
 | Parallelism inside a block | [F] | The VM is single-threaded. Parallelism comes from compiling 7 block files at once (`make -j 7`). |
