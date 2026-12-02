@@ -1,3 +1,5 @@
+2026-12-02 08:07 — M1 reached: all 102 blocks of blocks1e11 compiled without errors (3:06:15 wall, 65026 s user CPU). Tag blocks-1e11. blocks1e12 (450 blocks) started 08:06.
+
 # NOTICE (newest first)
 
 - 2026-12-01 23:55 — **`mertens-lean.zip` is not on this laptop** (searched every directory and every
