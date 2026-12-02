@@ -77,3 +77,4 @@ Read this first when resuming. Newest state at the top of each section.
 - `Chain.v`, `Final1e11.v` (generated), `Real.v`.
 
 - 2026-12-02 16:37: added README-1e11.md and _CoqProject-1e11 (ec4b390). Rebuilt ~/Documents/lean/MertensRocq-cert-1e11.tar.gz with them (sha256 d7534b10…); the previous archive is kept as MertensRocq-cert-1e11.v1.tar.gz. Tested the rebuild steps from a fresh extraction through Real.vo.
+- 2026-12-02 17:00: added README-1e11-math.md; archive rebuilt again (sha256 f8bbfdac728a1010).
