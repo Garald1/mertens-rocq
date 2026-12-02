@@ -4,6 +4,9 @@ From Mertens Require Import Kernel Loop Arr Sieve Ent.
 Import ListNotations.
 Open Scope Z_scope.
 
+Lemma phiW : φ W = 180180. Proof. vm_compute. reflexivity. Qed.
+Lemma phiL : φ L = 1441440. Proof. vm_compute. reflexivity. Qed.
+
 Lemma land1 (x : int) : φ (x land 1) = φ x mod 2.
 Proof. rewrite land_spec'. change (φ 1) with (Z.ones 1). rewrite Z.land_ones by lia. reflexivity. Qed.
 
@@ -73,8 +76,12 @@ Qed.
 
 Lemma pat_entry_ok0 (j : int) : 0 <= φ j < φ W -> φ (pat_entry j) = pat_expected (φ j).
 Proof.
-  intro Hj. pose proof pat_all_ok as H. unfold pat_ok in H.
-  rewrite loop_spec in H by (change (φ W) with 180180; change (φ 1) with 1; unfold wB63; lia).
+  intro Hj. pose proof pat_all_ok as H.
+  assert (h1 : 0 < φ 1) by (apply Z.ltb_lt; vm_compute; reflexivity).
+  assert (h2 : 4 * φ W + 16 * φ 1 < wB63) by (apply Z.ltb_lt; vm_compute; reflexivity).
+  assert (h3 : φ W <= 2 ^ 42 * φ 1) by (apply Z.leb_le; vm_compute; reflexivity).
+  pose proof (eq_trans (eq_sym (loop_spec pat_ok 0 1 W true h1 h2 h3)) H) as H'. clear H. rename H' into H.
+  unfold pat_ok in H.
   apply zfold_and in H as [_ H].
   specialize (H (φ j)). rewrite of_to_Z in H. apply Z.eqb_eq, H.
   change (φ 0) with 0. change (φ 1) with 1. apply in_zrng_cnt; [lia|]. split; [lia|]. apply Z.mod_1_r.
@@ -82,7 +89,7 @@ Qed.
 
 Lemma mod_W_int (j p : int) : (φ p | 180180) -> 0 < φ p -> (j mod p)%uint63 = ((j mod W) mod p)%uint63.
 Proof.
-  intros Hd Hp. apply to_Z_inj. rewrite !mod_spec. change (φ W) with 180180.
+  intros Hd Hp. apply to_Z_inj. rewrite !mod_spec. rewrite phiW.
   rewrite (Zmod_div_mod (φ p) 180180 (φ j)); auto; lia.
 Qed.
 
@@ -102,19 +109,26 @@ Qed.
 
 Lemma pat_entry_ok (j : int) : φ (pat_entry j) = pat_expected (φ j mod 180180).
 Proof.
-  rewrite pat_entry_mod, pat_entry_ok0; rewrite mod_spec; change (φ W) with 180180; [reflexivity|].
+  rewrite pat_entry_mod, pat_entry_ok0; rewrite mod_spec; rewrite phiW; [reflexivity|].
   apply Z.mod_pos_bound; lia.
 Qed.
 
+Lemma pattern_eq : pattern = loop pat_set 0 1 L (make L 0)%uint63.
+Proof. reflexivity. Qed.
+
+(* NB: never run lia/zify with a hypothesis about a large computed array in context: it hangs. *)
 Lemma pattern_get (j : int) : 0 <= φ j < φ L -> pattern.[j] = pat_entry j.
 Proof.
-  intro Hj. unfold pattern.
+  intro Hj.
+  assert (E1 : (0 <=? φ j) = true) by (apply Z.leb_le; lia).
+  assert (E2 : (φ j <? φ L) = true) by (apply Z.ltb_lt; lia).
+  rewrite pattern_eq.
   destruct (setloop (fun j _ => pat_entry j) pat_set 0 1 L (make L 0)%uint63 j) as [Hg _].
   - reflexivity.
   - change (φ 1) with 1; lia.
-  - change (φ L) with 1441440; change (φ 1) with 1; unfold wB63; lia.
-  - change (φ L) with 1441440; change (φ 1) with 1; lia.
-  - rewrite length_make_small; change (φ L) with 1441440; lia.
+  - rewrite phiL; change (φ 1) with 1; unfold wB63; lia.
+  - rewrite phiL; change (φ 1) with 1; lia.
+  - rewrite length_make_small; rewrite phiL; lia.
   - rewrite Hg. change (φ 0) with 0. change (φ 1) with 1. rewrite Z.mod_1_r.
-    destruct (Z.leb_spec 0 (φ j)); [|lia]. destruct (Z.ltb_spec (φ j) (φ L)); [|lia]. reflexivity.
+    rewrite E1, E2, Z.eqb_refl. reflexivity.
 Qed.
