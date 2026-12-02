@@ -1,6 +1,6 @@
 # NOTICE (newest first)
 
-- 2026-12-02 12:20 — **M2 reached: the certificate for X = 10^11 compiles.** theories/Final1e11.v proves
+- 2026-12-02 12:07 — **M2 reached: the certificate for X = 10^11 compiles.** theories/Final1e11.v proves
   mertens_0571_1e11, mertens_sharp_1e11, mertens_half_1e11 and M(7725038629) = 43947,
   M(7766842813) = 50286, M(10^10) = −33722, M(10^11) = −87856. Print Assumptions: primitive ints/arrays
   and their spec axioms, plus Reals' classical axioms only. Tag cert-1e11; archive
