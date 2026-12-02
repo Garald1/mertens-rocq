@@ -3,6 +3,19 @@
 -Q blocks1e12 Mertens.B12
 
 theories/Kernel.v
+theories/Loop.v
+theories/Arr.v
+theories/Mu.v
+theories/Sieve.v
+theories/Ent.v
+theories/Segment.v
+theories/SegMain.v
+theories/MuZ.v
+theories/Entry.v
+theories/Check.v
+theories/Chain.v
+theories/Real.v
+theories/Final1e11.v
 blocks1e11/b0000.v
 blocks1e11/b0001.v
 blocks1e11/b0002.v

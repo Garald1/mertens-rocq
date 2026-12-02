@@ -1,0 +1,556 @@
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int
+Axioms:
+sub_spec : forall x y : int, φ (x - y) = (φ x - φ y) mod wB
+sub : int -> int -> int
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+PrimArray.set :
+  forall A : Type, PrimArray.array A -> int -> A -> PrimArray.array A
+of_to_Z : forall x : int, of_Z (φ x) = x
+mul_spec : forall x y : int, φ (x * y) = (φ x * φ y) mod wB
+mul : int -> int -> int
+mod_spec : forall x y : int, φ (x mod y) = φ x mod φ y
+mod : int -> int -> int
+PrimArray.make : forall A : Type, int -> A -> PrimArray.array A
+ltb_spec : forall x y : int, (x <? y)%uint63 = true <-> (φ x < φ y)%Z
+ltb : int -> int -> bool
+lsr_spec : forall x p : int, φ (x >> p) = (φ x / 2 ^ φ p)%Z
+lsr : int -> int -> int
+lsl_spec : forall x p : int, φ (x << p) = (φ x * 2 ^ φ p) mod wB
+lsl : int -> int -> int
+lor_spec : forall x y i : int, bit (x lor y) i = bit x i || bit y i
+lor : int -> int -> int
+ArrayAxioms.length_set :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  PrimArray.length (PrimArray.set t i a) = PrimArray.length t
+ArrayAxioms.length_make :
+  forall (A : Type) (size : int) (a : A),
+  PrimArray.length (PrimArray.make size a) =
+  (if size ≤? PrimArray.max_length then size else PrimArray.max_length)
+ArrayAxioms.length_copy :
+  forall (A : Type) (t : PrimArray.array A),
+  PrimArray.length (PrimArray.copy t) = PrimArray.length t
+PrimArray.length : forall A : Type, PrimArray.array A -> int
+leb_spec : forall x y : int, (x ≤? y) = true <-> (φ x <= φ y)%Z
+ArrayAxioms.leb_length :
+  forall (A : Type) (t : PrimArray.array A),
+  (PrimArray.length t ≤? PrimArray.max_length) = true
+leb : int -> int -> bool
+land_spec : forall x y i : int, bit (x land y) i = bit x i && bit y i
+land : int -> int -> int
+int : Set
+ArrayAxioms.get_set_same :
+  forall (A : Type) (t : PrimArray.array A) (i : int) (a : A),
+  (i <? PrimArray.length t)%uint63 = true ->
+  PrimArray.get (PrimArray.set t i a) i = a
+ArrayAxioms.get_set_other :
+  forall (A : Type) (t : PrimArray.array A) (i j : int) (a : A),
+  i <> j -> PrimArray.get (PrimArray.set t i a) j = PrimArray.get t j
+ArrayAxioms.get_make :
+  forall (A : Type) (a : A) (size i : int),
+  PrimArray.get (PrimArray.make size a) i = a
+ArrayAxioms.get_copy :
+  forall (A : Type) (t : PrimArray.array A) (i : int),
+  PrimArray.get (PrimArray.copy t) i = PrimArray.get t i
+PrimArray.get : forall A : Type, PrimArray.array A -> int -> A
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+eqb_refl : forall x : int, (x =? x)%uint63 = true
+eqb_correct : forall i j : int, (i =? j)%uint63 = true -> i = j
+eqb : int -> int -> bool
+div_spec : forall x y : int, φ (x / y) = (φ x / φ y)%Z
+div : int -> int -> int
+PrimArray.copy : forall A : Type, PrimArray.array A -> PrimArray.array A
+compare_def_spec : forall x y : int, (x ?= y)%uint63 = compare_def x y
+compare : int -> int -> comparison
+PrimArray.array : Type -> Type
+add_spec : forall x y : int, φ (x + y) = (φ x + φ y) mod wB
+add : int -> int -> int

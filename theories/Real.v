@@ -20,6 +20,16 @@ Proof.
   rewrite <- plus_IZR in H0. apply lt_IZR in H0. lia.
 Qed.
 
+Lemma Int_part_IZR (z : Z) : Int_part (IZR z) = z.
+Proof.
+  destruct (base_Int_part (IZR z)) as [H1 H2]. apply le_IZR in H1.
+  assert (IZR (Int_part (IZR z) - z) > IZR (-1)) by (rewrite minus_IZR; lra).
+  apply lt_IZR in H. lia.
+Qed.
+
+Lemma MR_IZR (z : Z) : MR (IZR z) = Mz z.
+Proof. unfold MR, Mz. rewrite Int_part_IZR. reflexivity. Qed.
+
 Section R.
 Variable X : Z.
 Hypothesis HG : forall n, (1 <= n <= X)%Z -> good n.
