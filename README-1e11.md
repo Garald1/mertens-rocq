@@ -9,6 +9,10 @@ This archive contains a Rocq development that proves the following, where M(x) =
 The code and proofs were written by an AI assistant (Claude) and have not been reviewed by a human.
 The Rocq kernel checks every proof. The statements, though, need a human reader: see "What to read" below.
 
+For the algorithm, where each idea comes from (Hurst, the handover, folklore, choices made here),
+the optimizations not used and why, and the measured and projected running times, see
+`README-1e11-math.md`.
+
 ## What to read (the statements)
 
 You only need to read these definitions and statements. Everything else is checked by Rocq.
