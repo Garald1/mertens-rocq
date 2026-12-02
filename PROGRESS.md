@@ -12,6 +12,13 @@ Read this first when resuming. Newest state at the top of each section.
 
 ## Done
 
+- 2 Dec 08:07 — **M1**: all 102 blocks of blocks1e11 compiled, 0 errors (3:06:15 wall, 65026 s user,
+  200 s sys, max RSS 1.25 GB). Tag `blocks-1e11` (annotated, on 4d3ce65: the .vo files are not tracked).
+- C sums done: 1:34:29 wall, 27704 s user; all five known M values match.
+- Proof files compiling: Loop, Arr, Mu, Sieve, Ent, Segment (pattern part: pattern_get, pat_entry_ok).
+  Lesson: lia with a big-array hypothesis in context hangs (cost a 4 h stalled compile); prove
+  arithmetic first, then rewrite.
+
 - **M0 (2 Dec 00:40)**: `theories/Kernel.v` frozen (read-only, tag `kernel-frozen`, sha256 1a22565f…).
   Rocq 9.3.0 (OCaml 5.3.0), rocq-stdlib 9.2.0, mathcomp 2.6.0, in opam switch `rocq`:
   `export PATH=$HOME/.local/bin:$PATH; eval $(opam env --switch=rocq)`.
@@ -30,10 +37,9 @@ Read this first when resuming. Newest state at the top of each section.
 
 ## Running
 
-- `scripts/run_blocks.sh blocks1e11` (nohup, started 2 Dec ~00:45), log `logs/blocks1e11.log`
-  (TIMED=1 lines). Resume: rerun the same command.
-- `scripts/run_sums.sh` (nohup) for the sums of (1e11, 1e12]; log `logs/sums.log`.
-- Unrelated to this project: a Lean build in ~/Documents/lean/zeta-cert-main (2 processes).
+- `scripts/run_blocks.sh blocks1e12` (nohup, started 2 Dec 08:06), log `logs/blocks1e12.log`;
+  450 blocks of 2e9, expected about 30 h at -j 7. Resume: rerun the same command.
+- Unrelated to this project: the Lean Comparator in ~/Documents/lean/zeta-cert-main (1 process, ~2 GB).
 
 ## Next
 
