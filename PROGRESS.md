@@ -12,11 +12,35 @@ Read this first when resuming. Newest state at the top of each section.
 
 ## Done
 
+- **M0 (2 Dec 00:40)**: `theories/Kernel.v` frozen (read-only, tag `kernel-frozen`, sha256 1a22565f…).
+  Rocq 9.3.0 (OCaml 5.3.0), rocq-stdlib 9.2.0, mathcomp 2.6.0, in opam switch `rocq`:
+  `export PATH=$HOME/.local/bin:$PATH; eval $(opam env --switch=rocq)`.
+  Tests (`tests/Cmp.v`, expectations `tests/Cmp.expect`): agrees with `cref/block_sums` on all ranges
+  of the handover's list; wrong `m1`, violated bounds (shifted `m0`), `B < 13`, `b >= (B+1)^2` give false.
+  Kernel speed on this laptop (i7-1365U: 2 P-cores + 8 E-cores, 12 threads; loaded): about 0.8 µs per
+  integer near 10^11–10^12, i.e. 3–4× the prototype's figure. Expect ~3 h for [1,1e11] and ~30 h for
+  (1e11,1e12] at -j 7 (not the 12–15 h of the handover). Tuning done: lazy boolean tests (andb/orb are
+  strict in the VM), loop leaves unrolled ×4, growing chunks, per-segment threshold for the bounds.
+- C helper `cref/block_sums.c` (from scratch; byte log sums, carried offsets): ~21 ns/integer.
+  Block list `blocks/list.txt` (552 blocks; `scripts/blocks.py`). Sums: `scripts/run_sums.sh` →
+  `blocks/sums.raw`. Checked: M(7725038629)=43947, M(7766842813)=50286, M(1e10)=-33722, M(1e11)=-87856.
+- Deviation: the 1e11 block files were generated once the sums up to 1e11 were in and checked, before
+  M(1e12) was available (the 1e12 files are generated only after M(1e12) = 62366 is checked;
+  `scripts/gen_blocks.py` refuses otherwise).
+
 ## Running
 
-- Rocq + mathcomp install (opam).
+- `scripts/run_blocks.sh blocks1e11` (nohup, started 2 Dec ~00:45), log `logs/blocks1e11.log`
+  (TIMED=1 lines). Resume: rerun the same command.
+- `scripts/run_sums.sh` (nohup) for the sums of (1e11, 1e12]; log `logs/sums.log`.
+- Unrelated to this project: a Lean build in ~/Documents/lean/zeta-cert-main (2 processes).
 
 ## Next
+
+1. When the sums finish: `python3 scripts/gen_blocks.py blocks1e12` (checks M(1e12)), add the files to
+   `_CoqProject`, `rocq makefile -f _CoqProject -o Makefile.coq`, and after blocks1e11 is done
+   `nohup scripts/run_blocks.sh blocks1e12 > logs/blocks1e12.log 2>&1 &` (M1 first: tag blocks-1e11).
+2. The proof (plan below).
 
 ## Proof plan (Step 4), file by file
 
