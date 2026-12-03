@@ -78,3 +78,5 @@ Read this first when resuming. Newest state at the top of each section.
 
 - 2026-12-02 16:37: added README-1e11.md and _CoqProject-1e11 (ec4b390). Rebuilt ~/Documents/lean/MertensRocq-cert-1e11.tar.gz with them (sha256 d7534b10…); the previous archive is kept as MertensRocq-cert-1e11.v1.tar.gz. Tested the rebuild steps from a fresh extraction through Real.vo.
 - 2026-12-02 17:00: added README-1e11-math.md; archive rebuilt again (sha256 f8bbfdac728a1010).
+
+- 2026-12-03 08:30: laptop powered off on low battery at 07:57 (on battery, lid closed). 275/450 blocks1e12 done, all complete and logged (no partial .vo). Restarted run_blocks.sh blocks1e12 at 08:29 under systemd-inhibit (sleep, lid switch), appending to logs/blocks1e12.log. Suspends earlier: 09:06–10:52 (2 Dec), ~19:15–22:04, 01:21–05:02.
