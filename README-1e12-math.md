@@ -24,6 +24,9 @@ does not mean code from the prototype. The sources cited for ideas are:
   - §5.1: pre-sieving small prime powers with a periodic pattern. This is folklore; Hurst is cited for the specific period.
   - §5.1: division by invariant integers via multiplication (Granlund–Montgomery). Avoiding division is folklore.
   - §7.1: bucketing primes by the next block they hit.
+- **[HT]** H. A. Helfgott and L. Thompson, *Summing μ(n): a faster elementary algorithm*, Res. Number Theory 9 (2023), section "Implementation details", item 2.
+  - It stores S = Σ_{p | n, p ≤ √x₀} ⌈log₄ p⌉ instead of the product of those primes. The product is less than the product of all primes dividing n if and only if S < ⌈log₄ n⌉: an exact integer criterion, with no rounding error.
+  - It credits the idea to Kuznetsov, to [H], and to Helfgott's book *The ternary Goldbach problem*, §4.5.1.
 - **[HO]** the handover (Harald Helfgott's design for this project).
 - **[F]** folklore: standard techniques with no particular source.
 - **[C]** choices made here, during implementation. None of them is new mathematics. They are engineering, for speed inside Rocq's VM.
@@ -109,7 +112,7 @@ All of this is [C]. Each change kept was measured; see §6.1.
 It computes the block sums ∑_{a ≤ n ≤ b} μ(n) that become m0, m1. It is never trusted: every value is
 recomputed by the kernel.
 
-- [H §2, log-space variant, modified] **Byte logarithms.**
+- [H §2, log-space variant, modified; see also HT] **Byte logarithms.**
   - It stores per n a byte lg = ∑_{p | n, p ≤ B} round(4·log2 p) and a separate sign byte.
   - n is squarefree with no prime factor > B iff 4·log2 n − lg is small; the threshold is stated in the file's header.
   - For B < 256 it uses exact products instead.
@@ -122,7 +125,7 @@ recomputed by the kernel.
 
 | Optimization | Source | Why not used |
 |---|---|---|
-| Sum of logarithms instead of products in the kernel | [H §2] | The handover advised against it: in the VM the cost is the array write, not the multiplication. It would also make the proof much harder: one would have to prove a Hurst-style Theorem 2.1 about rounding errors, including a finite case check. Products give an exact criterion (P = n). |
+| Sum of logarithms instead of products in the kernel | [H §2], [HT] | Its two gains mostly disappear in the VM. (1) Space, hence cache: in C a byte per entry instead of 8 makes the array fit in cache, and that is most of the speed-up; Rocq's primitive arrays hold only 63-bit integers, so every entry takes 8 bytes either way. (2) Additions instead of multiplications: in the VM each operation costs an interpreter dispatch, much more than the arithmetic, so `add` and `mul` cost about the same, and an update is always read, one operation, write (the handover's estimate was that the array accesses dominate). The final test would cost the same (`P = n` against `S ≥ ⌈log₄ n⌉`; the primitive `head0` gives the bit length of n). Against this, the proof would need more work: with [HT]'s exact ⌈log₄ p⌉ criterion, a short inequality lemma (with some care in small cases) and the parity of the number of primes; with Hurst's rounded logarithms, his Theorem 2.1 about rounding errors. This is a cost argument: it was not measured. |
 | Division by multiplication with precomputed constants (Granlund–Montgomery) | [F; used by H §5.1] | Division is used only once per prime per segment (`first`), and `mod` is a primitive in the VM. Nothing to gain. |
 | Bucketing primes by the next segment they hit | [H §7.1] | B ≤ 10^6 < L = 1,441,440, so every prime p ≤ B has a multiple in every segment. There is nothing to skip. |
 | 2-bit or byte storage of μ, small storage of M | [H §7.1] | Rocq's primitive arrays hold 63-bit integers; there are no byte arrays. μ is not stored at all: it is consumed as it is computed. |
