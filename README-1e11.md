@@ -33,7 +33,11 @@ You only need to read these definitions and statements. Everything else is check
 
 There is no `Admitted`, and the development adds no `Axiom` or `Parameter` of its own. The full `Print Assumptions` output is in `audit/PrintAssumptions-1e11.txt`.
 
-The proofs have not been re-checked with `rocqchk`. That checker does not use the VM, so re-checking the block files with it is probably out of reach.
+The proofs have not yet been re-checked with `rocqchk`, Rocq's standalone checker for `.vo` files. An earlier
+version of this README said that `rocqchk` does not use the VM. That was wrong: it does not by default, for
+historical reasons, but the option `-bytecode-compiler yes` turns the VM on (thanks to Guillaume Melquiond for
+the correction). A test re-checked block `blocks1e11/b0000` in 246 s, against 610 s to compile it. See
+"Re-checking with rocqchk" below.
 
 ## What is NOT trusted
 
@@ -47,14 +51,16 @@ Rocq re-checks everything these produce:
 
 One has to trust something. Here is what, in more detail:
 
-- **The VM is more trusted code than the kernel's own conversion checker.** `vm_compute` and
+- **The VM.** For Rocq's developers, the VM is part of the kernel: a bug in the VM is a bug in the
+  kernel. It is still more code than the kernel's conversion checker alone: `vm_compute` and
   `vm_cast_no_check` compile terms to bytecode and run them in an interpreter written in OCaml and C.
   The primitive integers and arrays are implemented in OCaml and C, outside the kernel's logic, and
   are specified by the axioms that `Print Assumptions` lists. The VM and the primitives have had
   soundness bugs in the past, which were fixed.
-- **No independent re-check.** `rocqchk` re-checks `.vo` files without the VM, and is probably out of
-  reach for the block files. Rocq has no second, independent kernel that could replay these
-  computations, unlike Lean, where NanoDa re-checks what Lean's kernel checked.
+- **Re-checking.** `rocqchk -bytecode-compiler yes` can re-check every `.vo` file, VM computations
+  included (see below); this has not been done yet for the whole development. It is a second checker
+  from the same project, sharing the VM, not an independent kernel such as NanoDa, which re-checks
+  what Lean's kernel checked.
 - **The usual background:** the OCaml compiler that built Rocq, and the hardware, as for any
   machine-checked computation.
 - **Where this stands:**
@@ -65,6 +71,22 @@ One has to trust something. Here is what, in more detail:
   - weaker than a computation done by kernel reduction alone and re-checked by an independent
     kernel, such as Lean's `decide +kernel` replayed through NanoDa;
   - about the same as most large computational proofs in Rocq, which use `vm_compute` in the same way.
+
+## Re-checking with rocqchk
+
+`rocqchk` re-checks `.vo` files without trusting them, so the shipped `.vo` files can be used. They must
+come from the same versions of Rocq and the libraries (see "Versions"); otherwise, rebuild first. To check
+in parallel, run one `rocqchk -norec` per file (it checks that file and admits its dependencies, each of
+which is checked by its own call):
+
+```sh
+cd MertensRocq
+Q="-Q theories Mertens -Q blocks1e11 Mertens.B11"
+{ for f in theories/*.v; do echo "Mertens.$(basename $f .v)"; done
+  for f in blocks1e11/b*.v; do echo "Mertens.B11.$(basename $f .v)"; done
+} | xargs -P 12 -I{} sh -c "rocqchk -bytecode-compiler yes $Q -norec {} > chk-{}.log 2>&1 || echo FAILED {}"
+grep -L 'Modules were successfully checked' chk-*.log   # prints nothing if everything passed
+```
 
 ## Versions
 
