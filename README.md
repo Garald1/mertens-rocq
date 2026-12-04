@@ -1,5 +1,9 @@
 # Bounds on the Mertens function up to 10^12, checked in Rocq
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24818482.svg)](https://doi.org/10.5281/zenodo.24818482)
+
+Version 1.0: DOI [10.5281/zenodo.24818482](https://doi.org/10.5281/zenodo.24818482). All versions: [10.5281/zenodo.24818481](https://doi.org/10.5281/zenodo.24818481).
+
 A Rocq development proving, for M(x) = Σ_{n ≤ x} μ(n):
 
 - |M(x)| ≤ 0.571 √x for real 33 ≤ x ≤ 10^12, and |M(x)|/√x ≤ 50286/√7766842813 on the same range;
