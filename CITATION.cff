@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Bounds on the Mertens function up to 10^12, checked in Rocq"
+authors:
+  - family-names: Helfgott
+    given-names: Harald
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/Garald1/mertens-rocq"
+version: "1.0"
+date-released: "2026-12-04"
+abstract: "A Rocq development proving |M(x)| <= 0.571 sqrt(x) for 33 <= x <= 10^12, a sharp form of that bound, |M(x)| <= sqrt(x)/2 for 201 <= x < 7725038629, and M(10^12) = 62366, where M is the Mertens function. The large computations are checked by Rocq's kernel through its bytecode VM. Code and proofs written by an AI assistant (Claude)."
+keywords: [Mertens function, Moebius function, Rocq, Coq, formal verification]
