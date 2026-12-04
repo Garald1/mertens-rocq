@@ -80,3 +80,5 @@ Read this first when resuming. Newest state at the top of each section.
 - 2026-12-02 17:00: added README-1e11-math.md; archive rebuilt again (sha256 f8bbfdac728a1010).
 
 - 2026-12-03 08:30: laptop powered off on low battery at 07:57 (on battery, lid closed). 275/450 blocks1e12 done, all complete and logged (no partial .vo). Restarted run_blocks.sh blocks1e12 at 08:29 under systemd-inhibit (sleep, lid switch), appending to logs/blocks1e12.log. Suspends earlier: 09:06–10:52 (2 Dec), ~19:15–22:04, 01:21–05:02.
+
+- 2026-12-04 04:40: blocks1e12 finished 2026-12-03 15:58 (make exit 0, 450/450); session ended before M3. M3 (tag blocks-1e12), Final1e12.v generated, compiled (7.7 s), audited; M4 (tag cert-1e12), archive MertensRocq-cert-1e12.tar.gz. See NOTICE.md.
