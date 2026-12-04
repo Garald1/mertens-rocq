@@ -36,7 +36,7 @@ There is no `Admitted`, and the development adds no `Axiom` or `Parameter` of it
 The proofs have not yet been re-checked with `rocqchk`, Rocq's standalone checker for `.vo` files. An earlier
 version of this README said that `rocqchk` does not use the VM. That was wrong: it does not by default, for
 historical reasons, but the option `-bytecode-compiler yes` turns the VM on (thanks to Guillaume Melquiond for
-the correction). A test re-checked block `blocks1e11/b0000` in 246 s, against 610 s to compile it. See
+the correction). Tests re-checked block `blocks1e11/b0000` in 246 s (610 s to compile) and block `blocks1e12/b0550` in 610 s (917 s to compile), with about 0.5 GB each. At that rate, re-checking everything takes about two thirds of the compile time: roughly 115 CPU-hours for 10^12, 12 CPU-hours for 10^11. See
 "Re-checking with rocqchk" below.
 
 ## What is NOT trusted
