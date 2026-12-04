@@ -1,8 +1,8 @@
 # Bounds on the Mertens function up to 10^12, checked in Rocq
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24818482.svg)](https://doi.org/10.5281/zenodo.24818482)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24818481.svg)](https://doi.org/10.5281/zenodo.24818481)
 
-Version 1.0: DOI [10.5281/zenodo.24818482](https://doi.org/10.5281/zenodo.24818482). All versions: [10.5281/zenodo.24818481](https://doi.org/10.5281/zenodo.24818481).
+Version 1.0.1 (README corrections): DOI [10.5281/zenodo.24825652](https://doi.org/10.5281/zenodo.24825652). Version 1.0: [10.5281/zenodo.24818482](https://doi.org/10.5281/zenodo.24818482). All versions: [10.5281/zenodo.24818481](https://doi.org/10.5281/zenodo.24818481).
 
 A Rocq development proving, for M(x) = Σ_{n ≤ x} μ(n):
 

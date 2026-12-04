@@ -84,3 +84,4 @@ Read this first when resuming. Newest state at the top of each section.
 - 2026-12-04 04:40: blocks1e12 finished 2026-12-03 15:58 (make exit 0, 450/450); session ended before M3. M3 (tag blocks-1e12), Final1e12.v generated, compiled (7.7 s), audited; M4 (tag cert-1e12), archive MertensRocq-cert-1e12.tar.gz. See NOTICE.md.
 
 - 2026-12-04: published. GitHub https://github.com/Garald1/mertens-rocq (public), release v1.0 with MertensRocq-cert-1e12.tar.gz (sha256 567bbd02...); Zenodo DOI 10.5281/zenodo.24818482 (concept DOI 10.5281/zenodo.24818481). README "Level of rigour" sections added to README-1e11.md and README-1e12.md; LICENSE Apache-2.0, README.md, CITATION.cff.
+- 2026-12-04: v1.0.1 (math READMEs cite Helfgott-Thompson for the log-sum trick), DOI 10.5281/zenodo.24825652.
