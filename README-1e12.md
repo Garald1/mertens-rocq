@@ -46,6 +46,29 @@ Rocq re-checks everything these produce:
 - The Python scripts in `scripts/`, which generate the block files and `Final1e11.v`, `Final1e12.v`.
 - The `.vo` files included in the archive. Please rebuild from the sources rather than load them.
 
+## Level of rigour
+
+One has to trust something. Here is what, in more detail:
+
+- **The VM is more trusted code than the kernel's own conversion checker.** `vm_compute` and
+  `vm_cast_no_check` compile terms to bytecode and run them in an interpreter written in OCaml and C.
+  The primitive integers and arrays are implemented in OCaml and C, outside the kernel's logic, and
+  are specified by the axioms that `Print Assumptions` lists. The VM and the primitives have had
+  soundness bugs in the past, which were fixed.
+- **No independent re-check.** `rocqchk` re-checks `.vo` files without the VM, and is probably out of
+  reach for the block files. Rocq has no second, independent kernel that could replay these
+  computations, unlike Lean, where NanoDa re-checks what Lean's kernel checked.
+- **The usual background:** the OCaml compiler that built Rocq, and the hardware, as for any
+  machine-checked computation.
+- **Where this stands:**
+  - stronger than an unchecked computation, such as the C helper alone;
+  - stronger than Lean's `native_decide`, which compiles the computation with Lean's whole compiler
+    and trusts the result through an extra axiom (`Lean.ofReduceBool`). Here the VM is part of the
+    kernel's conversion check, and adds no axiom;
+  - weaker than a computation done by kernel reduction alone and re-checked by an independent
+    kernel, such as Lean's `decide +kernel` replayed through NanoDa;
+  - about the same as most large computational proofs in Rocq, which use `vm_compute` in the same way.
+
 ## Versions
 
 - Rocq 9.3.0, compiled with OCaml 5.3.0
